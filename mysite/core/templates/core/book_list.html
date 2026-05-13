@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% include "_card_book.html" %}
+    <div>
+        <h2>Поиск книг</h2>
+        <form method="get" action="{% url 'book-list' %}">
+            <input type="text" name="q" value="{{ search_query|default:'' }}" placeholder="Название книги или автор...">
+            <button type="submit">Найти</button>
+            <a href="{% url 'book-list' %}">Сбросить поиск</a>
+        </form>
+    </div>
+{% endblock content %}

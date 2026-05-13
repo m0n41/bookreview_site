@@ -1,0 +1,25 @@
+<div>
+    <h1>Найденная книга</h1>
+    {% if books %}
+        {% for i in books %}
+            <p><a href="{% url 'book-detail' book_slug=i.slug %}">{{ i.title }}</a></p>
+            <p>{{ i.author.name }}</p>
+            {% for j in i.genres.all %}
+                {% if not forloop.last %}
+                    <span>{{ j.name}}, </span>
+                {% else %}
+                    <span>{{ j.name}} </span>
+                {% endif %}
+            {% endfor %}
+            <p>{{ i.publish_year }}</p>
+            <form method="post" action="{% url 'like-book' book_slug=i.slug %}">
+                {% csrf_token %}
+                <button type="submit">❤️ Нравится</button>
+            </form>
+            <p>Лайков: {{ i.likes_count }}</p>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>Книг не найдено</p>
+    {% endif %}
+</div>
